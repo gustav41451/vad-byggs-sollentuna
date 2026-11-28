@@ -27,6 +27,8 @@ section h2{margin:0 0 4px;font-size:1.25rem}
 .sub a{color:var(--acc)}
 ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 li{background:var(--acc2);border-radius:8px;padding:6px 12px;font-size:.95rem}
+li a{color:var(--ink);text-decoration:none}
+li a:hover{text-decoration:underline}
 .empty{display:none;text-align:center;color:var(--mute);padding:30px}
 footer{padding:10px 20px 50px;color:var(--mute);font-size:.88rem}
 footer a{color:var(--acc)}
@@ -47,44 +49,46 @@ footer a{color:var(--acc)}
 <div class="empty" id="empty">Inga träffar. Prova ett annat sökord.</div>
 </div></main>
 <footer><div class="wrap">
-Källa: <a href="https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/Om-detaljplaner/detaljplaner-i-sollentuna/">Sollentuna kommun, Pågående detaljplaner</a> (sidan uppdaterades 23 november 2026). Detta är en oberoende sajt och inte kommunens. Handlingar, tidplaner och aktuell status finns alltid hos kommunen.
+Källa: <a href="https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/Om-detaljplaner/detaljplaner-i-sollentuna/">Sollentuna kommun, Pågående detaljplaner</a> (sidan uppdaterades 23 november 2026). Länkarna pekar på respektive plan hos kommunen (sollentuna.projects.se). Detta är en oberoende sajt och inte kommunens. Listan uppdateras manuellt. Handlingar, tidplaner och aktuell status finns alltid hos kommunen.
 </div></footer>
 <script>
-const SRC="https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/Om-detaljplaner/detaljplaner-i-sollentuna/";
-const DATA={
-"Edsberg/Väsjön":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/Vasjon/",infoText:"Om Väsjön",plans:["Ekodukten 2, Mobilitetshus Väsjö Torg","Ändring av detaljplan A57","Del av Edsberg 10:8 vid Ribbingsväg","Edsbergs centrum, Etiketten mfl","Edsbergs sportfält","Ekstubben","Norrsättra 2:3 mfl, Norra Väsjön"]},
-"Helenelund":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/helenelund/",infoText:"Om Helenelund",plans:["Hagmarken 6, Ekvägen 1","Hopprepet (fd Eriksbergsskolan)","Hyresgästen 4 / Helenelunds allé","Hytten 14","Marsken 2","Minören","Scouterna och fritidsverksamhet vid Edsviken"]},
-"Häggvik":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/sodra-haggvik/",infoText:"Om Södra Häggvik",plans:["Ändring av detaljplan 227","Släggan, Andelsvägen/Norrvikenleden","Snickaren","Spiken 20 och 21, Svartbäcksvägen","Stansen 1","Stinsen 2","Städet 1 och del av Häggvik 2:3, norr om Mossvägen","Del av fastighet Städet 1 mfl (Skelettplan)"]},
-"Järvafältet":{plans:["Utbyggnad av Kappetorp verksamhetsområde"]},
-"Norrviken":{plans:["Fiskmåsen 13, Skolvägen 18","Nattbrisen","Slangen 1, Pommernvägen 1"]},
-"Rotebro":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/stadsutveckling-rotebro/",infoText:"Om Rotebro",plans:["Rankan 3 och 4","Reklamen 10","Resan 1, Konsumentvägen","Reveljen 4, Staffans väg 3","Ringpärmen 4, Bergkällavägen 32","Ritsalen 1","Ritsalen 3 och 4","Rotspetsen 1","Rotundan 1, Rotebro handelsplats","Ruletten 30, Rotebergsvägen"]},
-"Sjöberg":{plans:["Sjöberg 7:4 mfl, Vittraskolan Rösjötorp, Lomvägen 100"]},
-"Tureberg":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/centrala-tureberg/malmplan/",infoText:"Om Malmplan",plans:["Ändring av detaljplan 231, del av Turkosen m.fl","Ändring av detaljplan 232","Del av Väsby 5:1, Kronåsen (Berjaholm), Kronåsvägen","Tornugglan, Toften, Taptot, m.fl.","Traktorn 6","Traversen 11 och 12, Industrivägen","Traversen 14 och 15"]},
-"Vaxmora":{plans:["Gustavsbergsgärdet","Törnskogen 3:5"]},
-"Viby":{plans:["Vinflaskan 1, Söderled 1"]}
+var SRC="https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/Om-detaljplaner/detaljplaner-i-sollentuna/";
+var PLAN="https://sollentuna.projects.se/Views/ProjectPlace/Public.aspx?Site=";
+var DATA={
+"Edsberg/Väsjön":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/Vasjon/",infoText:"Om Väsjön",plans:[["Ekodukten 2, Mobilitetshus Väsjö Torg","8992956"],["Ändring av detaljplan A57","9217486"],["Del av Edsberg 10:8 vid Ribbingsväg","8297170"],["Edsbergs centrum, Etiketten mfl","8868410"],["Edsbergs sportfält","8853543"],["Ekstubben","8752090"],["Norrsättra 2:3 mfl, Norra Väsjön","6527885"]]},
+"Helenelund":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/helenelund/",infoText:"Om Helenelund",plans:[["Hagmarken 6, Ekvägen 1","9217687"],["Hopprepet (fd Eriksbergsskolan)","7627637"],["Hyresgästen 4 / Helenelunds allé","2893764"],["Hytten 14","7903056"],["Marsken 2","7903875"],["Minören","4224071"],["Scouterna och fritidsverksamhet vid Edsviken","9217649"]]},
+"Häggvik":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/sodra-haggvik/",infoText:"Om Södra Häggvik",plans:[["Ändring av detaljplan 227","9217490"],["Släggan, Andelsvägen/Norrvikenleden","27009"],["Snickaren","9217448"],["Spiken 20 och 21, Svartbäcksvägen","7362565"],["Stansen 1","6445650"],["Stinsen 2","2761545"],["Städet 1 och del av Häggvik 2:3, norr om Mossvägen","875129"],["Del av fastighet Städet 1 mfl (Skelettplan)","9217401"]]},
+"Järvafältet":{plans:[["Utbyggnad av Kappetorp verksamhetsområde","17715"]]},
+"Norrviken":{plans:[["Fiskmåsen 13, Skolvägen 18","7665144"],["Nattbrisen","4192907"],["Slangen 1, Pommernvägen 1","9217559"]]},
+"Rotebro":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/stadsutveckling-rotebro/",infoText:"Om Rotebro",plans:[["Rankan 3 och 4","5936964"],["Reklamen 10","9217766"],["Resan 1, Konsumentvägen","3227533"],["Reveljen 4, Staffans väg 3","2148439"],["Ringpärmen 4, Bergkällavägen 32","9217673"],["Ritsalen 1","872919"],["Ritsalen 3 och 4","127201"],["Rotspetsen 1","221652"],["Rotundan 1, Rotebro handelsplats","7563867"],["Ruletten 30, Rotebergsvägen","9217735"]]},
+"Sjöberg":{plans:[["Sjöberg 7:4 mfl, Vittraskolan Rösjötorp, Lomvägen 100","7221744"]]},
+"Tureberg":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/centrala-tureberg/malmplan/",infoText:"Om Malmplan",plans:[["Ändring av detaljplan 231, del av Turkosen m.fl","9217487"],["Ändring av detaljplan 232","9217489"],["Del av Väsby 5:1, Kronåsen (Berjaholm), Kronåsvägen","621781"],["Tornugglan, Toften, Taptot, m.fl.","9217491"],["Traktorn 6","7903218"],["Traversen 11 och 12, Industrivägen","9217392"],["Traversen 14 och 15","1470611"]]},
+"Vaxmora":{plans:[["Gustavsbergsgärdet","3234502"],["Törnskogen 3:5","7903542"]]},
+"Viby":{plans:[["Vinflaskan 1, Söderled 1","9217694"]]}
 };
-const total=Object.values(DATA).reduce((a,d)=>a+d.plans.length,0);
-let area="Alla";
-const $=s=>document.querySelector(s);
+var total=0; for (var k in DATA) total+=DATA[k].plans.length;
+var area="Alla";
+function $(s){return document.querySelector(s);}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function chips(){
-  const names=["Alla",...Object.keys(DATA)];
-  $("#chips").innerHTML=names.map(n=>`<button class="chip" aria-pressed="${n===area}" data-n="${n}">${n}</button>`).join("");
-  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{area=b.dataset.n;chips();render()});
+  var names=["Alla"].concat(Object.keys(DATA));
+  $("#chips").innerHTML=names.map(function(n){return '<button class="chip" aria-pressed="'+(n===area)+'" data-n="'+esc(n)+'">'+esc(n)+'</button>';}).join("");
+  document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){area=b.dataset.n;chips();render();};});
 }
-function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function render(){
-  const q=$("#q").value.trim().toLowerCase();
-  let n=0,html="";
-  for(const [name,d] of Object.entries(DATA)){
+  var q=$("#q").value.trim().toLowerCase();
+  var n=0, html="";
+  for (var name in DATA){
     if(area!=="Alla"&&area!==name)continue;
-    const hit=d.plans.filter(p=>!q||p.toLowerCase().includes(q)||name.toLowerCase().includes(q));
+    var d=DATA[name];
+    var hit=d.plans.filter(function(p){return !q||p[0].toLowerCase().indexOf(q)>=0||name.toLowerCase().indexOf(q)>=0;});
     if(!hit.length)continue;
     n+=hit.length;
-    html+=`<section><h2>${esc(name)}</h2><p class="sub">${hit.length} pågående ${hit.length===1?"plan":"planer"}${d.info?` · <a href="${d.info}">${d.infoText}</a>`:""} · <a href="${SRC}">Handlingar hos kommunen</a></p><ul>${hit.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>`;
+    html+='<section><h2>'+esc(name)+'</h2><p class="sub">'+hit.length+' pågående '+(hit.length===1?'plan':'planer')+(d.info?' · <a href="'+d.info+'">'+d.infoText+'</a>':'')+' · <a href="'+SRC+'">Handlingar hos kommunen</a></p><ul>'+hit.map(function(p){return '<li><a href="'+PLAN+p[1]+'" target="_blank" rel="noopener">'+esc(p[0])+'</a></li>';}).join("")+'</ul></section>';
   }
   $("#list").innerHTML=html;
   $("#empty").style.display=n?"none":"block";
-  $("#count").textContent=`${n} av ${total} planer`;
+  $("#count").textContent=n+" av "+total+" planer";
 }
 $("#q").addEventListener("input",render);
 chips();render();
