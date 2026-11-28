@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vad byggs i Sollentuna?</title>
+<meta name="description" content="Pågående detaljplaner i Sollentuna, sorterade per kommundel.">
+<style>
+:root{--bg:#f6f4ef;--ink:#1d2a2f;--mute:#5d6b70;--card:#fff;--line:#e2ded3;--acc:#1f6f5c;--acc2:#e8f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:40px 20px 32px}
+.wrap{max-width:860px;margin:0 auto}
+h1{margin:0 0 8px;font-size:2rem;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:60ch}
+.tools{position:sticky;top:0;background:var(--bg);padding:14px 20px;border-bottom:1px solid var(--line);z-index:2}
+.tools .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff}
+#count{color:var(--mute);font-size:.9rem}
+main{padding:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+section h2{margin:0 0 4px;font-size:1.25rem}
+.sub{color:var(--mute);font-size:.92rem;margin:0 0 12px}
+.sub a{color:var(--acc)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+li{background:var(--acc2);border-radius:8px;padding:6px 12px;font-size:.95rem}
+.empty{display:none;text-align:center;color:var(--mute);padding:30px}
+footer{padding:10px 20px 50px;color:var(--mute);font-size:.88rem}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Vad byggs i Sollentuna?</h1>
+<p>Pågående detaljplaner i kommunen, sorterade efter kommundel. Sök på ditt kvarter, din gata eller en fastighet.</p>
+</div></header>
+<div class="tools"><div class="wrap">
+<input id="q" type="search" placeholder="Sök t.ex. Rotebro, Spiken, Ritsalen…" aria-label="Sök detaljplan">
+<span id="count"></span>
+</div></div>
+<main><div class="wrap">
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<div class="empty" id="empty">Inga träffar. Prova ett annat sökord.</div>
+</div></main>
+<footer><div class="wrap">
+Källa: <a href="https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/Om-detaljplaner/detaljplaner-i-sollentuna/">Sollentuna kommun, Pågående detaljplaner</a> (sidan uppdaterades 23 november 2026). Detta är en oberoende sajt och inte kommunens. Handlingar, tidplaner och aktuell status finns alltid hos kommunen.
+</div></footer>
+<script>
+const SRC="https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/Om-detaljplaner/detaljplaner-i-sollentuna/";
+const DATA={
+"Edsberg/Väsjön":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/Vasjon/",infoText:"Om Väsjön",plans:["Ekodukten 2, Mobilitetshus Väsjö Torg","Ändring av detaljplan A57","Del av Edsberg 10:8 vid Ribbingsväg","Edsbergs centrum, Etiketten mfl","Edsbergs sportfält","Ekstubben","Norrsättra 2:3 mfl, Norra Väsjön"]},
+"Helenelund":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/helenelund/",infoText:"Om Helenelund",plans:["Hagmarken 6, Ekvägen 1","Hopprepet (fd Eriksbergsskolan)","Hyresgästen 4 / Helenelunds allé","Hytten 14","Marsken 2","Minören","Scouterna och fritidsverksamhet vid Edsviken"]},
+"Häggvik":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/sodra-haggvik/",infoText:"Om Södra Häggvik",plans:["Ändring av detaljplan 227","Släggan, Andelsvägen/Norrvikenleden","Snickaren","Spiken 20 och 21, Svartbäcksvägen","Stansen 1","Stinsen 2","Städet 1 och del av Häggvik 2:3, norr om Mossvägen","Del av fastighet Städet 1 mfl (Skelettplan)"]},
+"Järvafältet":{plans:["Utbyggnad av Kappetorp verksamhetsområde"]},
+"Norrviken":{plans:["Fiskmåsen 13, Skolvägen 18","Nattbrisen","Slangen 1, Pommernvägen 1"]},
+"Rotebro":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/stadsutveckling-rotebro/",infoText:"Om Rotebro",plans:["Rankan 3 och 4","Reklamen 10","Resan 1, Konsumentvägen","Reveljen 4, Staffans väg 3","Ringpärmen 4, Bergkällavägen 32","Ritsalen 1","Ritsalen 3 och 4","Rotspetsen 1","Rotundan 1, Rotebro handelsplats","Ruletten 30, Rotebergsvägen"]},
+"Sjöberg":{plans:["Sjöberg 7:4 mfl, Vittraskolan Rösjötorp, Lomvägen 100"]},
+"Tureberg":{info:"https://www.sollentuna.se/bygga-bo--miljo/stadsutveckling/stadsutvecklingsomraden/centrala-tureberg/malmplan/",infoText:"Om Malmplan",plans:["Ändring av detaljplan 231, del av Turkosen m.fl","Ändring av detaljplan 232","Del av Väsby 5:1, Kronåsen (Berjaholm), Kronåsvägen","Tornugglan, Toften, Taptot, m.fl.","Traktorn 6","Traversen 11 och 12, Industrivägen","Traversen 14 och 15"]},
+"Vaxmora":{plans:["Gustavsbergsgärdet","Törnskogen 3:5"]},
+"Viby":{plans:["Vinflaskan 1, Söderled 1"]}
+};
+const total=Object.values(DATA).reduce((a,d)=>a+d.plans.length,0);
+let area="Alla";
+const $=s=>document.querySelector(s);
+function chips(){
+  const names=["Alla",...Object.keys(DATA)];
+  $("#chips").innerHTML=names.map(n=>`<button class="chip" aria-pressed="${n===area}" data-n="${n}">${n}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{area=b.dataset.n;chips();render()});
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  let n=0,html="";
+  for(const [name,d] of Object.entries(DATA)){
+    if(area!=="Alla"&&area!==name)continue;
+    const hit=d.plans.filter(p=>!q||p.toLowerCase().includes(q)||name.toLowerCase().includes(q));
+    if(!hit.length)continue;
+    n+=hit.length;
+    html+=`<section><h2>${esc(name)}</h2><p class="sub">${hit.length} pågående ${hit.length===1?"plan":"planer"}${d.info?` · <a href="${d.info}">${d.infoText}</a>`:""} · <a href="${SRC}">Handlingar hos kommunen</a></p><ul>${hit.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>`;
+  }
+  $("#list").innerHTML=html;
+  $("#empty").style.display=n?"none":"block";
+  $("#count").textContent=`${n} av ${total} planer`;
+}
+$("#q").addEventListener("input",render);
+chips();render();
+</script>
+</body>
+</html>
