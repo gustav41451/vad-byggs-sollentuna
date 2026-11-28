@@ -2,7 +2,7 @@
 
 En enkel sida som listar pågående detaljplaner i Sollentuna, sorterade per kommundel, med länkar till respektive plan hos kommunen.
 
-Sidan: https://gurrevonrolf-lang.github.io/vad-byggs-sollentuna/
+Sidan: https://gustav41451.github.io/vad-byggs-sollentuna/
 
 ## Källa
 
